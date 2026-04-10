@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Precificação para Manicures 💅</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #E8556D;
+    --rose-light: #FDEEF1;
+    --rose-dark: #C03050;
+    --nude: #F5EDE8;
+    --nude-mid: #E8D5CC;
+    --cream: #FBF7F5;
+    --dark: #1A0F0F;
+    --mid: #5C3D3D;
+    --soft: #9E7070;
+    --white: #FFFFFF;
+    --success: #2D7A5F;
+    --warn: #B06020;
+    --danger: #C03050;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #F5C0CB55 0%, transparent 70%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #E8D5CC44 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #3D1A1A 100%);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '💅';
+    font-size: 120px;
+    position: absolute;
+    top: -20px; right: -10px;
+    opacity: 0.08;
+    transform: rotate(20deg);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--rose);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 span { color: var(--rose); }
+
+  .hero p {
+    color: #C8A0A0;
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--nude-mid);
+    position: relative;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--nude-mid);
+  }
+
+  .field { margin-bottom: 1rem; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    color: var(--mid);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+  .input-wrap span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--soft);
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 12px 14px 12px 34px;
+    border: 1.5px solid var(--nude-mid);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px #E8556D18;
+    background: #fff;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .result-card {
+    background: var(--dark);
+    border-radius: 20px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 400px) { .metrics { grid-template-columns: 1fr 1fr; } }
+
+  .metric {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .metric-label { font-size: 11px; color: #C8A0A0; margin-bottom: 6px; line-height: 1.4; }
+  .metric-value { font-size: 20px; font-weight: 500; color: #fff; font-family: 'Playfair Display', serif; }
+  .metric-value.ok { color: #5DD8A0; }
+  .metric-value.warn { color: #F5B950; }
+  .metric-value.danger { color: #F07090; }
+
+  .recomendacao {
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .rec-ok { background: #0D3D28; color: #80EABB; }
+  .rec-warn { background: #3D2800; color: #F5C87A; }
+  .rec-danger { background: #3D0A14; color: #F5A0B0; }
+
+  .cta-card {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+    border-radius: 20px;
+    padding: 1.75rem;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+  .cta-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .cta-card p {
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--rose-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    border: none;
+    cursor: pointer;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+  .footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 12px;
+    color: var(--soft);
+  }
+
+  .nail-divider {
+    text-align: center;
+    font-size: 20px;
+    margin: 0.5rem 0;
+    letter-spacing: 6px;
+    opacity: 0.3;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Ferramenta gratuita</div>
+  <h1>Você está <span>cobrando certo</span><br>pela sua arte?</h1>
+  <p>Descubra em menos de 2 minutos se seu preço está te dando lucro — ou te fazendo trabalhar de graça.</p>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-title">Seus custos mensais</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Aluguel / espaço</label>
+        <div class="input-wrap"><span>R$</span><input type="number" id="aluguel" value="0" min="0" oninput="calc()"></div>
+      </div>
+      <div class="field">
+        <label>Materiais e esmaltes</label>
+        <div class="input-wrap"><span>R$</span><input type="number" id="materiais" value="200" min="0" oninput="calc()"></div>
+      </div>
+      <div class="field">
+        <label>Energia, água, internet</label>
+        <div class="input-wrap"><span>R$</span><input type="number" id="contas" value="150" min="0" oninput="calc()"></div>
+      </div>
+      <div class="field">
+        <label>Outros custos</label>
+        <div class="input-wrap"><span>R$</span><input type="number" id="outros" value="0" min="0" oninput="calc()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Sua produção e metas</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Clientes por dia</label>
+        <div class="input-wrap"><span>#</span><input type="number" id="clientesDia" value="4" min="1" max="20" oninput="calc()"></div>
+      </div>
+      <div class="field">
+        <label>Dias trabalhados/mês</label>
+        <div class="input-wrap"><span>#</span><input type="number" id="diasMes" value="22" min="1" max="31" oninput="calc()"></div>
+      </div>
+      <div class="field">
+        <label>Meta de ganho mensal</label>
+        <div class="input-wrap"><span>R$</span><input type="number" id="metaSalario" value="3000" min="0" oninput="calc()"></div>
+      </div>
+      <div class="field">
+        <label>Seu preço atual por atendimento</label>
+        <div class="input-wrap"><span>R$</span><input type="number" id="precoAtual" value="50" min="0" oninput="calc()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-card">
+    <div class="result-title">Seu diagnóstico 💅</div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Custo por atendimento</div>
+        <div class="metric-value" id="custoPorAten">—</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Preço mínimo necessário</div>
+        <div class="metric-value" id="precoMinimo">—</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Faturamento mensal atual</div>
+        <div class="metric-value" id="fatAtual">—</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Lucro estimado/mês</div>
+        <div class="metric-value" id="lucro">—</div>
+      </div>
+    </div>
+    <div id="recomendacao" class="recomendacao rec-ok"></div>
+  </div>
+
+  <div class="nail-divider">💅 💅 💅</div>
+
+  <div class="cta-card">
+    <h2>Quer lotar sua agenda de clientes?</h2>
+    <p>No Kit Agenda Cheia você aprende o método completo para atrair clientes todos os dias pelo WhatsApp e Instagram — sem gastar com anúncio.</p>
+    <a href="#" class="cta-btn">Quero minha agenda cheia →</a>
+  </div>
+
+</div>
+
+<div class="footer">
+  Calculadora gratuita • Kit Agenda Cheia — Do Zero ao Crescimento
+</div>
+
+<script>
+function fmt(v) {
+  return 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+}
+
+function calc() {
+  const aluguel = parseFloat(document.getElementById('aluguel').value) || 0;
+  const materiais = parseFloat(document.getElementById('materiais').value) || 0;
+  const contas = parseFloat(document.getElementById('contas').value) || 0;
+  const outros = parseFloat(document.getElementById('outros').value) || 0;
+  const clientesDia = parseFloat(document.getElementById('clientesDia').value) || 1;
+  const diasMes = parseFloat(document.getElementById('diasMes').value) || 22;
+  const metaSalario = parseFloat(document.getElementById('metaSalario').value) || 0;
+  const precoAtual = parseFloat(document.getElementById('precoAtual').value) || 0;
+
+  const totalCustos = aluguel + materiais + contas + outros;
+  const totalAtendimentos = clientesDia * diasMes;
+  const custoPorAten = totalCustos / totalAtendimentos;
+  const precoMinimo = (totalCustos + metaSalario) / totalAtendimentos;
+  const fatAtual = precoAtual * totalAtendimentos;
+  const lucro = fatAtual - totalCustos;
+
+  document.getElementById('custoPorAten').textContent = fmt(custoPorAten);
+  document.getElementById('precoMinimo').textContent = fmt(precoMinimo);
+  document.getElementById('fatAtual').textContent = fmt(fatAtual);
+
+  const lucroEl = document.getElementById('lucro');
+  lucroEl.textContent = fmt(lucro);
+  lucroEl.className = 'metric-value ' + (lucro >= metaSalario ? 'ok' : lucro > 0 ? 'warn' : 'danger');
+
+  const rec = document.getElementById('recomendacao');
+  const diff = precoAtual - precoMinimo;
+
+  if (diff >= 10) {
+    rec.className = 'recomendacao rec-ok';
+    rec.innerHTML = `Seu preço está <strong>acima do mínimo necessário</strong> em ${fmt(diff)} por atendimento. Com ${totalAtendimentos} atendimentos/mês, você pode faturar ${fmt(fatAtual)}. Continue assim! 🎉`;
+  } else if (diff >= 0) {
+    rec.className = 'recomendacao rec-warn';
+    rec.innerHTML = `Seu preço está <strong>no limite</strong>. Qualquer imprevisto compromete seu lucro. Aumentar ${fmt(10 - diff)} por atendimento já faz uma grande diferença no fim do mês.`;
+  } else {
+    rec.className = 'recomendacao rec-danger';
+    rec.innerHTML = `Atenção! Seu preço está <strong>abaixo do necessário</strong> em ${fmt(Math.abs(diff))} por atendimento. Para atingir sua meta de ${fmt(metaSalario)}/mês, você precisa cobrar pelo menos ${fmt(precoMinimo)}.`;
+  }
+}
+
+calc();
+</script>
+</body>
+</html>
